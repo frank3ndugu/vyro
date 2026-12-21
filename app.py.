@@ -1403,7 +1403,19 @@ def profile():
 
     return render_page(content)
 
+@app.route("/robots.txt")
+def robots():
+    return "User-agent: *\nAllow: /\n", 200, {"Content-Type": "text/plain"}
 
+
+@app.route("/sitemap.xml")
+def sitemap():
+    return """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://vyro-nssv.onrender.com/</loc>
+    </url>
+</urlset>""", 200, {"Content-Type": "application/xml"}
 # ---------------- RUN SERVER ----------------
 
 if __name__ == "__main__":
