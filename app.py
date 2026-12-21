@@ -356,6 +356,7 @@ PAGE = """
 <!DOCTYPE html>
 <html>
 <head>
+<meta name="google-site-verification" content="Otf99wKmERj0doKOaal4tBe9ATEyI4bGGTmjv3qznfY" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VYRO | Learn. Build. Stay Secure.</title>
