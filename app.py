@@ -709,6 +709,188 @@ def render_page(content, message=""):
     )
 
 
+# ---------------- PUBLIC LANDING PAGE ----------------
+
+@app.route("/")
+def landing():
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="VYRO is a technology learning platform. Learn programming, cybersecurity, AI, design and more.">
+        <title>VYRO | Learn. Build. Stay Secure.</title>
+        <style>
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #080f12;
+                color: #f1f7f5;
+            }
+            header {
+                padding: 22px 7%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid #1b302e;
+            }
+            .logo {
+                font-size: 29px;
+                font-weight: 900;
+                color: white;
+            }
+            .logo span { color: #19d6a0; }
+            a { text-decoration: none; color: #19d6a0; }
+            nav { display: flex; gap: 20px; align-items: center; }
+            .hero {
+                text-align: center;
+                padding: 110px 20px 90px;
+                background: radial-gradient(ellipse at top, #123a32, #080f12 70%);
+            }
+            .tag {
+                color: #19d6a0;
+                letter-spacing: 3px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+            h1 {
+                font-size: clamp(42px, 8vw, 76px);
+                margin: 22px 0;
+                letter-spacing: -3px;
+            }
+            .hero p {
+                color: #a7bcb6;
+                max-width: 600px;
+                margin: 0 auto 30px;
+                line-height: 1.8;
+                font-size: 18px;
+            }
+            .btn {
+                display: inline-block;
+                padding: 15px 24px;
+                border-radius: 8px;
+                background: #19d6a0;
+                color: #06120e;
+                font-weight: bold;
+                margin: 6px;
+            }
+            .secondary {
+                background: transparent;
+                color: #19d6a0;
+                border: 1px solid #19d6a0;
+            }
+            section {
+                max-width: 1100px;
+                margin: auto;
+                padding: 65px 22px;
+            }
+            .section-title {
+                text-align: center;
+                font-size: 32px;
+            }
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+                gap: 18px;
+                margin-top: 35px;
+            }
+            .card {
+                padding: 25px;
+                background: #101e20;
+                border: 1px solid #203b36;
+                border-radius: 13px;
+            }
+            .card h3 { color: #19d6a0; }
+            .card p {
+                color: #a7bcb6;
+                line-height: 1.7;
+            }
+            .about {
+                text-align: center;
+                color: #a7bcb6;
+                line-height: 1.8;
+            }
+            footer {
+                text-align: center;
+                padding: 30px;
+                border-top: 1px solid #1b302e;
+                color: #82948f;
+            }
+            @media(max-width:600px) {
+                header { padding: 18px; }
+                nav { gap: 10px; }
+                nav a { font-size: 12px; }
+                h1 { letter-spacing: -1px; }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="logo">VYRO<span>.</span></div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="#courses">Courses</a>
+                <a href="/login">Login</a>
+                <a href="/register">Join VYRO</a>
+            </nav>
+        </header>
+
+        <div class="hero">
+            <div class="tag">THE FUTURE STARTS HERE</div>
+            <h1>Learn. Build.<br>Stay Secure.</h1>
+            <p>
+                A place to explore technology, develop practical skills,
+                create projects and connect with a community of learners.
+            </p>
+            <a class="btn" href="/register">Get Started</a>
+            <a class="btn secondary" href="#courses">Explore Courses</a>
+        </div>
+
+        <section id="courses">
+            <h2 class="section-title">Explore What You Can Learn</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Cybersecurity</h3>
+                    <p>Understand digital security, online safety and ethical security practices.</p>
+                </div>
+                <div class="card">
+                    <h3>Programming</h3>
+                    <p>Learn Python and develop the skills to build useful applications.</p>
+                </div>
+                <div class="card">
+                    <h3>Artificial Intelligence</h3>
+                    <p>Explore AI, machine learning and responsible technology.</p>
+                </div>
+                <div class="card">
+                    <h3>Creative Design</h3>
+                    <p>Discover graphic design, animation and user experience.</p>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:35px">
+                <a class="btn" href="/register">Start Learning</a>
+            </p>
+        </section>
+
+        <section>
+            <h2 class="section-title">More Than Just Learning</h2>
+            <p class="about">
+                VYRO brings learning, creativity and community together.
+                Build your knowledge, track your progress and turn ideas
+                into projects.
+            </p>
+        </section>
+
+        <footer>
+            VYRO © 2026 · Learn · Build · Stay Secure
+        </footer>
+    </body>
+    </html>
+    """)
+
+
+
 # ---------------- HOME ----------------
 
 @app.route("/")
