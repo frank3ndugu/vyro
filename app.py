@@ -713,8 +713,8 @@ def render_page(content, message=""):
 
 # ---------------- PUBLIC LANDING PAGE ----------------
 
-@app.route("/")
-def landing():
+
+
 
 
 
