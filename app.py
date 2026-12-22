@@ -291,12 +291,12 @@ def get_trial(user_id):
         db.execute(
             "UPDATE users SET trial_started=? WHERE id=?",
             (start.isoformat(timespec="seconds"), user_id)
-        )
-        db.commit()
-    else:
-        start = datetime.fromisoformat(user["trial_started"])
+        
+        
+    
+        
 
-    db.close()
+
 
     end = start + timedelta(days=TRIAL_DAYS)
     active = datetime.now() < end
