@@ -891,7 +891,9 @@ def landing():
     """)
 
 
-
+@app.route("/")
+def landing():
+    return "<h1>Welcome to VYRO</h1><p>Learn. Build. Stay Secure.</p><a href='/login'>Login</a> | <a href='/register'>Join VYRO</a>"
 # ---------------- HOME ----------------
 
 @app.route("/")
