@@ -711,7 +711,8 @@ def render_page(content, message=""):
 
 # ---------------- PUBLIC LANDING PAGE ----------------
 
-@app.route("/")
+
+@app.route("/home")
 def landing():
     return render_template_string("""
     <!DOCTYPE html>
