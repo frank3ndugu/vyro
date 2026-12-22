@@ -993,8 +993,7 @@ def register():
                 session["username"] = username
 
                 db.close()
-                return redirect("/")
-
+                return redirect("/home")
             except sqlite3.IntegrityError:
                 message = "That username is already taken."
 
